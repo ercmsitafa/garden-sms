@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Garden SMS campaign management dashboard">
+  <title>Garden SMS | Campaign Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">G</span><span>Garden<span class="brand-light">SMS</span></span></a>
+      <p class="nav-label">WORKSPACE</p>
+      <nav>
+        <a class="nav-item active" href="#overview">▦ <span>Overview</span></a>
+        <a class="nav-item" href="#campaigns">✉ <span>Campaigns</span></a>
+        <a class="nav-item" href="#contacts">♙ <span>Contacts</span></a>
+        <a class="nav-item" href="#compose">＋ <span>Compose SMS</span></a>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Starter workspace <small>Gateway not connected</small></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">WORKSPACE / OVERVIEW</p><h1>Good morning 👋</h1><p class="muted">Here’s an overview of your messaging activity.</p></div>
+        <div class="avatar" title="Demo account">GS</div>
+      </header>
+
+      <section class="notice"><strong>Setup required</strong><span>This is a frontend starter. Connect an SMS provider and backend before sending real messages.</span></section>
+
+      <section id="overview" class="stats-grid">
+        <article class="stat-card"><span class="stat-label">Messages sent</span><strong>0</strong><span class="stat-foot">No provider connected</span></article>
+        <article class="stat-card"><span class="stat-label">Delivery rate</span><strong>—</strong><span class="stat-foot">Awaiting delivery data</span></article>
+        <article class="stat-card"><span class="stat-label">Contacts</span><strong id="contact-count">3</strong><span class="stat-foot">Sample contacts</span></article>
+        <article class="stat-card"><span class="stat-label">Active campaigns</span><strong>0</strong><span class="stat-foot">No campaigns running</span></article>
+      </section>
+
+      <section class="content-grid">
+        <article id="compose" class="panel composer">
+          <div class="panel-heading"><div><p class="eyebrow">QUICK ACTION</p><h2>Compose a message</h2></div><span class="tag">Preview only</span></div>
+          <label for="message">Message content</label>
+          <textarea id="message" maxlength="500" placeholder="Write a clear message for your contacts..."></textarea>
+          <div class="composer-meta"><span id="char-count">0 / 500 characters</span><span id="sms-count">1 SMS segment (estimate)</span></div>
+          <div class="form-row"><label for="audience">Recipients</label><select id="audience"><option value="3">All sample contacts (3)</option><option value="1">Demo group (1)</option></select></div>
+          <button id="preview-button" class="primary-button" type="button">Preview message <span>→</span></button>
+          <p id="preview-result" class="preview-result" aria-live="polite"></p>
+        </article>
+
+        <article id="campaigns" class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Campaigns</h2></div><span class="tag neutral">Sample data</span></div>
+          <div class="empty-state"><div class="empty-icon">✉</div><strong>No campaigns yet</strong><p>Your campaigns will appear here when the backend is connected.</p></div>
+        </article>
+      </section>
+
+      <section id="contacts" class="panel contacts-panel">
+        <div class="panel-heading"><div><p class="eyebrow">YOUR AUDIENCE</p><h2>Sample contacts</h2></div><span class="tag neutral">Demo records</span></div>
+        <div class="table-wrap"><table><thead><tr><th>CONTACT</th><th>PHONE</th><th>GROUP</th><th>STATUS</th></tr></thead><tbody>
+          <tr><td><span class="contact-avatar">AM</span> Alex Morgan</td><td>+250 7XX XXX 101</td><td>Customers</td><td><span class="status-pill">Sample</span></td></tr>
+          <tr><td><span class="contact-avatar">JN</span> Jordan N.</td><td>+250 7XX XXX 202</td><td>Members</td><td><span class="status-pill">Sample</span></td></tr>
+          <tr><td><span class="contact-avatar">SK</span> Sam K.</td><td>+250 7XX XXX 303</td><td>Customers</td><td><span class="status-pill">Sample</span></td></tr>
+        </tbody></table></div>
+      </section>
+      <footer>Garden SMS <span>•</span> Initial development scaffold</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
